@@ -1,5 +1,5 @@
 // 导入NestFactory模块，用于创建Nest.js应用实例
-import { NestFactory } from '@nestjs/core';
+import { NestFactory } from './@nestjs/core';
 // 导入AppModule根模块
 import { AppModule } from './app.module';
 
