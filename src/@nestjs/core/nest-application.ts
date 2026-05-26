@@ -1,6 +1,14 @@
-import express, { Express } from 'express';
+import express, {
+  Express,
+  Request as ExpressRequest,
+  Response as ExpressResponse,
+  NextFunction,
+} from 'express';
 import '@nestjs/common';
 import { Logger } from './logger';
+import path from 'path';
+
+type ExpressRouteMethod = 'get' | 'post' | 'put' | 'delete' | 'patch' | 'options' | 'head' | 'all';
 
 export class NestApplication {
   // 私有化一个 express实例
@@ -22,6 +30,33 @@ export class NestApplication {
       const prefix = Reflect.getMetadata('prefix', Controller) || '/';
       //解析路由
       Logger.log(`${Controller.name} {${prefix}}`, 'RoutesResolver');
+
+      const controllerPrototype = Controller.prototype;
+      // 遍历类的原型上的方法名
+      for (const methodName of Object.getOwnPropertyNames(controllerPrototype)) {
+        // 获取原型上的方法
+        const method = controllerPrototype[methodName];
+        // 获取此函数上绑定的方法名的元数据
+        const httpMethod = Reflect.getMetadata('method', method) as string | undefined;
+        // 获取次函数上绑定的路径的元数据
+        const pathMetadata = Reflect.getMetadata('path', method);
+        // 如果方法名不存在，则不处理
+        if (!httpMethod) {
+          continue;
+        }
+        // 拼出完整的路由路径
+        const routerPath = path.posix.join('/', prefix, pathMetadata);
+        // 配置路由，当客户端使用httpMethod方法访问routerPath路径时，调用method方法
+        const routeMethod = httpMethod.toLowerCase() as ExpressRouteMethod;
+        this.app[routeMethod](
+          routerPath,
+          (req: ExpressRequest, res: ExpressResponse, next: NextFunction) => {
+            const result = method.call(constructor);
+            res.send(result);
+          },
+        );
+      }
+      Logger.log(`Nest application successfully `, 'NestApplication');
     }
   }
 

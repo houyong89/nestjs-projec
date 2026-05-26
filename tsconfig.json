@@ -4,6 +4,10 @@
     "module": "nodenext",
     "moduleResolution": "nodenext",
     "experimentalDecorators": true,
-    "types": ["node"]
+    "types": ["node"],
+    "paths": {
+      "#/*": ["./*"],
+      "@nestjs/*": ["./src/@nestjs/*"]
+    }
   }
 }
