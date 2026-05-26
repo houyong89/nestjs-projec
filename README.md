@@ -1,39 +1,42 @@
-# nestjsPro
+## 学习目标
 
-#### 介绍
-{**以下是 Gitee 平台说明，您可以替换此简介**
-Gitee 是 OSCHINA 推出的基于 Git 的代码托管平台（同时支持 SVN）。专为开发者提供稳定、高效、安全的云端软件开发协作平台
-无论是个人、团队、或是企业，都能够用 Gitee 实现代码托管、项目管理、协作开发。企业项目请看 [https://gitee.com/enterprises](https://gitee.com/enterprises)}
+- 学习Nest.js的基本概念和使用方法
+- 学习手写Nest.js的代码，理解其内部工作原理
 
-#### 软件架构
-软件架构说明
+## Nest的依赖包
 
+- @nestjs/core Nest.js核心模块，提供启构建、启动和管理Nest.js应用的基础设施
+- @nestjs/common 包含了构建Nest.js应用程序基础设施和常用装饰器，想控制器、服务、中间件、守卫、拦截器、管道、异常过滤器等
+- rxjs 用于构建异步和事件驱动程序的库
+- reflect-metadata 实现元数据编程的库，提供元数据反射API，用于在运行时获取类、属性、方法等元数据的库
+- @nestjs/platform-express 基于Express.js的平台模块，提供基于Express.js的Nest.js应用的基础设施，提供中间件、路由等功能
 
-#### 安装教程
+## tsconfig.json
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+- "target": "esnext", 指定目标JavaScript版本为ESNext
+- "module": "nodenext", 指定生成的模块代码系统
+- "moduleResolution": "nodenext", 如何查找第三方模块
+- "experimentalDecorators": true 启动试验性装饰器支持
 
-#### 使用说明
+## 装饰器
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
-
-#### 参与贡献
-
-1.  Fork 本仓库
-2.  新建 Feat_xxx 分支
-3.  提交代码
-4.  新建 Pull Request
-
-
-#### 特技
-
-1.  使用 Readme\_XXX.md 来支持不同的语言，例如 Readme\_en.md, Readme\_zh.md
-2.  Gitee 官方博客 [blog.gitee.com](https://blog.gitee.com)
-3.  你可以 [https://gitee.com/explore](https://gitee.com/explore) 这个地址来了解 Gitee 上的优秀开源项目
-4.  [GVP](https://gitee.com/gvp) 全称是 Gitee 最有价值开源项目，是综合评定出的优秀开源项目
-5.  Gitee 官方提供的使用手册 [https://gitee.com/help](https://gitee.com/help)
-6.  Gitee 封面人物是一档用来展示 Gitee 会员风采的栏目 [https://gitee.com/gitee-stars/](https://gitee.com/gitee-stars/)
+- 装饰器是一种特殊的声明，可以附加到类、方法、访问符、属性上面，可以修改行为
+- 类装饰器
+  - 用于类构造甘薯，可以用于修改类的定义
+  - 参数：constructor: Function
+- 方法装饰器
+  - 用法语方法，可以修改方法的行为
+  - 参数: target: Object, propertyKey: string, descriptor: PropertyDescriptor
+- 访问符装饰器
+  - 用于类的访问属性（getter || setter）
+  - 参数: target: Object, propertyKey: string, descriptor: PropertyDescriptor
+- 属性装饰器
+  - 用于类的属性
+  - 参数: target: Object, propertyKey: string
+- 参数装饰器
+  - 用于方法的参数
+  - 参数: target: Object, propertyKey: string, parameterIndex: number
+- 装饰器的执行顺序
+  - 参数装饰器先于方法装饰器执行；
+  - 属性装饰器、方法装饰器、访问符装饰器按照出现的顺序，从上往下执行
+  - 类装饰器最后执行
