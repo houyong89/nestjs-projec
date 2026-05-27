@@ -1,0 +1,1 @@
+{"version":3,"file":"module.decorator.js","sourceRoot":"","sources":["../../../../../oldFile/src/@nestjs/common/module.decorator.ts"],"names":[],"mappings":";;AAMA,wBAKC;AAXD,4BAA0B;AAM1B,SAAgB,MAAM,CAAC,QAAwB;IAC7C,OAAO,CAAC,MAAgB,EAAE,EAAE;QAE1B,OAAO,CAAC,cAAc,CAAC,aAAa,EAAE,QAAQ,CAAC,WAAW,EAAE,MAAM,CAAC,CAAC;IACtE,CAAC,CAAC;AACJ,CAAC"}

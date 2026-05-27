@@ -1,0 +1,17 @@
+# Use root/example as user/password credentials
+services:
+  db:
+    image: mysql
+    command: --default-authentication-plugin=mysql_native_password
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: example
+    ports:
+      - 3306:3306
+    # (this is just an example, not intended to be a production configuration)
+  adminer:
+    image: adminer:standalone # 直接用官方，不走阿里云
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db

@@ -1,13 +1,9 @@
 import { Module } from '@nestjs/common';
-import { AppController } from './app.controller';
+import { UserModule } from './user/user.module';
 
 @Module({
-  controllers: [AppController],
+  imports: [UserModule],
+  controllers: [],
+  providers: [],
 })
 export class AppModule {}
-
-/**
- * @Module 是一个装饰器，用于定义模块
- * 模块是组织代码的基本单元，它将相关的组件（控制器，服务器，提供者）组合在一起
- * Nest模块系统受Angular启发
- */

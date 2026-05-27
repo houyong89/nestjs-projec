@@ -1,42 +1,98 @@
-## 学习目标
+<p align="center">
+  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
+</p>
 
-- 学习Nest.js的基本概念和使用方法
-- 学习手写Nest.js的代码，理解其内部工作原理
+[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
+[circleci-url]: https://circleci.com/gh/nestjs/nest
 
-## Nest的依赖包
+  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
+    <p align="center">
+<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
+<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
+<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
+<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
+<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
+<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
+<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
+  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
+    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
+  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
+</p>
+  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
+  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
 
-- @nestjs/core Nest.js核心模块，提供启构建、启动和管理Nest.js应用的基础设施
-- @nestjs/common 包含了构建Nest.js应用程序基础设施和常用装饰器，想控制器、服务、中间件、守卫、拦截器、管道、异常过滤器等
-- rxjs 用于构建异步和事件驱动程序的库
-- reflect-metadata 实现元数据编程的库，提供元数据反射API，用于在运行时获取类、属性、方法等元数据的库
-- @nestjs/platform-express 基于Express.js的平台模块，提供基于Express.js的Nest.js应用的基础设施，提供中间件、路由等功能
+## Description
 
-## tsconfig.json
+[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
 
-- "target": "esnext", 指定目标JavaScript版本为ESNext
-- "module": "nodenext", 指定生成的模块代码系统
-- "moduleResolution": "nodenext", 如何查找第三方模块
-- "experimentalDecorators": true 启动试验性装饰器支持
+## Project setup
 
-## 装饰器
+```bash
+$ pnpm install
+```
 
-- 装饰器是一种特殊的声明，可以附加到类、方法、访问符、属性上面，可以修改行为
-- 类装饰器
-  - 用于类构造甘薯，可以用于修改类的定义
-  - 参数：constructor: Function
-- 方法装饰器
-  - 用法语方法，可以修改方法的行为
-  - 参数: target: Object, propertyKey: string, descriptor: PropertyDescriptor
-- 访问符装饰器
-  - 用于类的访问属性（getter || setter）
-  - 参数: target: Object, propertyKey: string, descriptor: PropertyDescriptor
-- 属性装饰器
-  - 用于类的属性
-  - 参数: target: Object, propertyKey: string
-- 参数装饰器
-  - 用于方法的参数
-  - 参数: target: Object, propertyKey: string, parameterIndex: number
-- 装饰器的执行顺序
-  - 参数装饰器先于方法装饰器执行；
-  - 属性装饰器、方法装饰器、访问符装饰器按照出现的顺序，从上往下执行
-  - 类装饰器最后执行
+## Compile and run the project
+
+```bash
+# development
+$ pnpm run start
+
+# watch mode
+$ pnpm run start:dev
+
+# production mode
+$ pnpm run start:prod
+```
+
+## Run tests
+
+```bash
+# unit tests
+$ pnpm run test
+
+# e2e tests
+$ pnpm run test:e2e
+
+# test coverage
+$ pnpm run test:cov
+```
+
+## Deployment
+
+When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+
+If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+
+```bash
+$ pnpm install -g @nestjs/mau
+$ mau deploy
+```
+
+With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+
+## Resources
+
+Check out a few resources that may come in handy when working with NestJS:
+
+- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
+- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
+- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
+- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
+- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
+- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
+- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
+- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+
+## Support
+
+Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+
+## Stay in touch
+
+- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
+- Website - [https://nestjs.com](https://nestjs.com/)
+- Twitter - [@nestframework](https://twitter.com/nestframework)
+
+## License
+
+Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
