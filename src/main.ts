@@ -6,9 +6,11 @@ async function bootstrap() {
   app.setGlobalPrefix('api'); // 可以全局统一添加前缀
   await app.listen(process.env.PORT ?? 3000);
 
-  if (module.hot) {
-    module.hot.accept();
-    module.hot.dispose(() => app.close());
+  type HotModule = { hot?: { accept(): void; dispose(cb: () => void): void } };
+  const hot = (module as unknown as HotModule).hot;
+  if (hot) {
+    hot.accept();
+    hot.dispose(() => void app.close());
   }
 }
-bootstrap();
+void bootstrap();
