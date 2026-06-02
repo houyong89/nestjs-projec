@@ -7,7 +7,8 @@ import cls from 'cli-color';
 export class Logger {
   static log(message: string, context: string) {
     // 获取时间戳
-    const timestamp = new Date().toLocaleDateString() + ' ' + new Date().toLocaleTimeString();
+    const timestamp =
+      new Date().toLocaleDateString() + ' ' + new Date().toLocaleTimeString();
     //获取当前的进程ID
     const processId = process.pid;
     console.log(
