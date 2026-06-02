@@ -11,11 +11,11 @@
   "files.trimTrailingWhitespace": true,
   "files.insertFinalNewline": true,
   "files.exclude": {
-    "**/.git": true,
+    "**/.git": false,
     "**/.DS_Store": true,
-    "**/node_modules": true,
-    "**/dist": true,
-    "**/.env": true
+    "**/node_modules": false,
+    "**/dist": false,
+    "**/.env": false
   },
   "[typescript]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"

@@ -82,3 +82,36 @@ nest g service user --no-spec
 - Guards(守卫)：鉴权和认证
 - Interceptors(拦截器)：给请求和响应添加额外的逻辑
 - Repository(存储库)：负责与数据库交互，执行CRUD操作
+
+## 配置文件
+
+- Nestjs默认使用`@nestjs/config`库来管理配置文件
+  使用方法：
+  - 安装`@nestjs/config`库
+
+    ```bash
+    npm install @nestjs/config
+    ```
+
+  - 在`src/app.module.ts`中引入`ConfigModule`模块，并配置环境文件路径
+
+    ```typescript
+    import { ConfigModule } from '@nestjs/config';
+
+    @Module({
+      imports: [ConfigModule.forRoot({ isGlobal: true })],
+    })
+    export class AppModule {}
+    ```
+
+  - 在需要使用的文件中通过`ConfigService`来获取配置文件中的变量
+
+    ```typescript
+    import { ConfigService } from '@nestjs/config';
+
+    constructor(private readonly configService: ConfigService) {}
+    ```
+
+### 配置文件校验
+
+- 使用`joi`库来校验配置文件中的变量是否符合预期
