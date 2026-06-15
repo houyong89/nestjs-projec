@@ -4,11 +4,10 @@ import { TaskWorkModule } from './task-work/task-work.module';
 import { ConfigModule } from '@nestjs/config';
 import configuration from './configuration';
 import * as joi from 'joi';
+import { TypeOrmModule } from '@nestjs/typeorm';
 
 @Module({
   imports: [
-    UserModule,
-    TaskWorkModule,
     ConfigModule.forRoot({
       isGlobal: true,
       load: [configuration],
@@ -18,6 +17,20 @@ import * as joi from 'joi';
         DB_IP: joi.string().ip().default('127.0.0.1'),
       }),
     }),
+    TypeOrmModule.forRoot({
+      type: 'mysql',
+      host: 'localhost',
+      port: 3306,
+      username: 'root',
+      password: 'example',
+      database: 'testdb',
+      // 同步本地的schema与数据库 -> 初始化时使用
+      synchronize: true,
+      // 日志等级
+      logging: ['error'],
+    }),
+    UserModule,
+    TaskWorkModule,
   ],
   controllers: [],
   providers: [],
